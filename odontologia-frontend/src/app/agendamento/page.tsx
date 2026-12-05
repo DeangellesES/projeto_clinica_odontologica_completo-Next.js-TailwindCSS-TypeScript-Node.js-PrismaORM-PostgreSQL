@@ -164,7 +164,7 @@ export default function Agendamento() {
         <main className="mb-20">
 
             {/* IMAGEM */}
-            <div className="relative w-full h-[40vh]">
+            <div className="relative w-full h-[40vh] overflow-hidden">
                 <div className="absolute top-0 left-0 z-50 p-2">
                     <Link href="/" className="flex items-center font-bold text-xl text-white">
                         <Image
@@ -177,13 +177,15 @@ export default function Agendamento() {
                     </Link>
                 </div>
 
-                <Image
-                    src="/clinica-recepcao.jpg"
-                    alt="Minha imagem"
-                    fill
-                    className="object-cover"
-                    priority
-                />
+                <div className="agendamento-hero-bg absolute inset-0">
+                    <Image
+                        src="/clinica-recepcao.jpg"
+                        alt="Recepção da clínica"
+                        fill
+                        className="object-cover"
+                        priority
+                    />
+                </div>
 
                 <div className="absolute inset-0 bg-mauve-600/60"></div>
 
@@ -540,6 +542,21 @@ export default function Agendamento() {
 
             </div>
 
+            <style jsx global>{`
+                .agendamento-hero-bg {
+                    transform: scale(1.1);
+                    animation: agendamento-zoom-out 5s ease-out forwards;
+                    will-change: transform;
+                }
+                @keyframes agendamento-zoom-out {
+                    from {
+                        transform: scale(1.1);
+                    }
+                    to {
+                        transform: scale(1);
+                    }
+                }
+            `}</style>
         </main>
     )
 }
