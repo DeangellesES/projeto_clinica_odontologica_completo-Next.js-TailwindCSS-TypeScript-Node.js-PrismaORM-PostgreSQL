@@ -82,14 +82,17 @@ export default function Topo() {
             >
                 {slides.map((slide) => (
                     <SwiperSlide key={slide.id}>
-                        <div className="relative w-full h-full">
-                            <Image
-                                src={slide.image}
-                                alt={slide.title}
-                                fill
-                                className="object-cover"
-                                priority
-                            />
+                        <div className="relative w-full h-full overflow-hidden">
+                            <div className="hero-bg absolute inset-0">
+                                <Image
+                                    src={slide.image}
+                                    alt={slide.title}
+                                    fill
+                                    className="object-cover"
+                                    priority={slide.id === 1}
+                                    sizes="100vw"
+                                />
+                            </div>
 
                             {/* 🔵 Overlay azul */}
                             <div className="absolute inset-0 bg-blue-400/30" />
@@ -164,6 +167,21 @@ export default function Topo() {
                 .custom-swiper .swiper-pagination {
                 @apply bottom-6;
             }
+                .custom-swiper .hero-bg {
+                    transform: scale(1);
+                    will-change: transform;
+                }
+                .custom-swiper .swiper-slide-active .hero-bg {
+                    animation: hero-zoom-out 4.8s ease-out forwards;
+                }
+                @keyframes hero-zoom-out {
+                    from {
+                        transform: scale(1.1);
+                    }
+                    to {
+                        transform: scale(1);
+                    }
+                }
             `}
             </style>
 
