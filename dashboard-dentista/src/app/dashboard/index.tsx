@@ -63,7 +63,7 @@ export default function Dashboard() {
 
     return (
         <main className="flex">
-            <aside className="w-[20%]">
+            <aside className="w-[20%] sticky top-0 h-screen flex flex-col">
                 <header className="px-6 py-5 border-b border-r border-gray-300">
                     <h1 className="flex items-center gap-2 font-bold text-2xl">
                         <div className="bg-emerald-500 p-2 rounded-lg">
@@ -73,7 +73,7 @@ export default function Dashboard() {
                     </h1>
                 </header>
 
-                <div className="flex flex-col border-r border-gray-300 h-screen p-6 gap-4">
+                <div className="flex-1 flex flex-col border-r border-gray-300 p-6 gap-4 overflow-y-auto">
                     <button
                         onClick={() => setPage("dashboard")}
                         className={`font-bold flex items-center gap-2 text-left cursor-pointer ${page === "dashboard" ? "text-emerald-500" : "text-gray-600"
@@ -108,7 +108,7 @@ export default function Dashboard() {
                 </div>
             </aside>
 
-            <section className="w-full">
+            <section className="flex-1 min-w-0">
                 {error && (
                     <div className="mx-6 mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                         {error}
