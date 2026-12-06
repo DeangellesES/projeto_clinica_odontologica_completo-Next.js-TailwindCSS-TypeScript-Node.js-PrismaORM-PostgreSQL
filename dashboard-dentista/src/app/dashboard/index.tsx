@@ -98,7 +98,7 @@ export default function Dashboard() {
                         <RxPeople className="text-xl" /> Pacientes
                     </button>
 
-                    <div className="mt-auto flex flex-row items-center justify-between gap-2 border-t border-gray-300 pt-4">
+                    <div className="mt-auto -mx-6 px-6 flex flex-row items-center justify-between gap-2 border-t border-gray-300 pt-4">
                         <p className="text-xs text-gray-400 truncate min-w-0">{user?.email}</p>
                         <button
                             onClick={logout}
