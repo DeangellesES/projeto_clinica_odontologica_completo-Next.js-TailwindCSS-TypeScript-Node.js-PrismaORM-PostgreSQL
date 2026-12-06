@@ -96,11 +96,11 @@ export default function Dashboard() {
                         <RxPeople className="text-xl" /> Pacientes
                     </button>
 
-                    <div className="mt-auto flex flex-col gap-2 border-t border-gray-300 pt-4">
-                        <p className="text-xs text-gray-400 truncate">{user?.email}</p>
+                    <div className="mt-auto flex flex-row items-center justify-between gap-2 border-t border-gray-300 pt-4">
+                        <p className="text-xs text-gray-400 truncate min-w-0">{user?.email}</p>
                         <button
                             onClick={logout}
-                            className="font-bold flex items-center gap-2 text-left cursor-pointer text-red-500 hover:text-red-600 transition-colors"
+                            className="font-bold flex items-center gap-2 text-left cursor-pointer text-red-500 hover:text-red-600 transition-colors shrink-0"
                         >
                             <FaRightFromBracket className="text-lg" /> Sair
                         </button>
