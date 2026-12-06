@@ -16,6 +16,7 @@ import NovoAgendamento from "@/components/NovoAgendamento";
 import { useAppointments } from "@/hooks/useAppointments";
 import { useAuth } from "@/contexts/auth-context";
 import {
+    countUpcomingPatients,
     countWeekAppointments,
     derivePatients,
     filterAppointmentsByDate,
@@ -55,6 +56,7 @@ export default function Dashboard() {
     const stats = useMemo(
         () => ({
             agendamentos: dayAppointments.length,
+            pacientesAtender: countUpcomingPatients(appointments),
             proximo: getNextAppointmentTime(appointments, selectedDate),
             consultasSemana: countWeekAppointments(appointments, selectedDate),
         }),
@@ -138,8 +140,8 @@ export default function Dashboard() {
                                 <p className="text-3xl font-bold">{loading ? "..." : stats.agendamentos}</p>
                             </div>
                             <div className="bg-gray-100 rounded-xl p-4">
-                                <p className="text-sm text-gray-500 flex items-center gap-1"><RxPeople className="text-blue-500 text-lg" />Total Pacientes</p>
-                                <p className="text-3xl font-bold">{loading ? "..." : patients.length}</p>
+                                <p className="text-sm text-gray-500 flex items-center gap-1"><RxPeople className="text-blue-500 text-lg" />Pacientes a serem atendidos</p>
+                                <p className="text-3xl font-bold">{loading ? "..." : stats.pacientesAtender}</p>
                             </div>
                             <div className="bg-gray-100 rounded-xl p-4">
                                 <p className="text-sm text-gray-500 flex items-center gap-1"><IoMdTime className="text-orange-600 text-lg" />Próximo Horário</p>

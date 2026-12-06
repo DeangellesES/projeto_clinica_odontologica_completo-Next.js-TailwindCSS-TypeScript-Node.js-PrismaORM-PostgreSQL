@@ -2,6 +2,7 @@ import {
   format,
   isSameDay,
   parseISO,
+  startOfDay,
   startOfWeek,
   endOfWeek,
   isWithinInterval,
@@ -52,6 +53,22 @@ export function getNextAppointmentTime(
   }
 
   return dayAppointments[0].hora
+}
+
+export function countUpcomingPatients(
+  appointments: Appointment[],
+  now: Date = new Date()
+): number {
+  const start = startOfDay(now)
+  const patients = new Set<string>()
+
+  for (const appointment of appointments) {
+    if (getAppointmentDate(appointment) >= start) {
+      patients.add(appointment.telefone.trim() || appointment.nome.trim().toLowerCase())
+    }
+  }
+
+  return patients.size
 }
 
 export function countWeekAppointments(appointments: Appointment[], date: Date): number {
