@@ -137,11 +137,21 @@ export default function Agendamento() {
         } catch (error) {
             console.log(error)
 
-            if (axios.isAxiosError(error) && error.response?.status === 409) {
-                alert('Este horário acabou de ser reservado. Escolha outro horário.')
-                setStep(3)
-                setSelectedTime(null)
-                return
+            if (axios.isAxiosError(error)) {
+                const status = error.response?.status
+                const message = (error.response?.data as { error?: string } | undefined)?.error
+
+                if (status === 409) {
+                    alert(message || 'Este horário acabou de ser reservado. Escolha outro horário.')
+                    setStep(3)
+                    setSelectedTime(null)
+                    return
+                }
+
+                if (message) {
+                    alert(message)
+                    return
+                }
             }
 
             alert('Erro ao salvar agendamento')
