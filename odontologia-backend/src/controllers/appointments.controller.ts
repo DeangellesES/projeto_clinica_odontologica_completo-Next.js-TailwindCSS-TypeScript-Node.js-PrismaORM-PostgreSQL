@@ -87,7 +87,7 @@ export async function list(_req: Request, res: Response) {
 }
 
 export async function update(req: Request, res: Response) {
-  const { id } = req.params
+  const id = firstQueryString(req.params.id)
   const { servico, dentista, data, hora, nome, telefone } = req.body
 
   const existing = await prisma.appointment.findUnique({ where: { id } })
@@ -122,7 +122,7 @@ export async function update(req: Request, res: Response) {
 }
 
 export async function remove(req: Request, res: Response) {
-  const { id } = req.params
+  const id = firstQueryString(req.params.id)
 
   const existing = await prisma.appointment.findUnique({ where: { id } })
   if (!existing) {

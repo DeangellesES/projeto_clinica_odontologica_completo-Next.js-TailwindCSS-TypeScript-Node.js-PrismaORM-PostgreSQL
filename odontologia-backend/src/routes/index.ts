@@ -8,6 +8,7 @@ const router = Router()
 
 router.use('/auth', authRouter)
 router.get('/appointments/disponibilidade', appointmentController.disponibilidade)
+router.post('/appointments/servico', appointmentController.create)
 router.use('/appointments', authenticate, appointmentsRouter)
 
 export { router }
