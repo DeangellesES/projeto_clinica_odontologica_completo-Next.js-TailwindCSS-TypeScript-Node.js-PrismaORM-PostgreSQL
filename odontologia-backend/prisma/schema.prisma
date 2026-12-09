@@ -15,6 +15,13 @@ model User {
   createdAt DateTime @default(now())
 }
 
+model Patient {
+  id        String   @id @default(uuid())
+  nome      String
+  telefone  String
+  createdAt DateTime @default(now())
+}
+
 model Appointment {
   id        String   @id @default(uuid())
   servico   String
