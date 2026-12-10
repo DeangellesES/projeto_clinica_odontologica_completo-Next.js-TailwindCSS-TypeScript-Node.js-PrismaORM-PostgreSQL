@@ -1,0 +1,47 @@
+# Dependências
+node_modules/
+.pnp
+.pnp.js
+.pnpm-store/
+
+# Build / saída
+dist/
+dist-ssr/
+out/
+build/release/
+*.tsbuildinfo
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Testes / cobertura
+coverage/
+*.lcov
+
+# Cache / ferramentas
+.cache/
+.eslintcache
+.stylelintcache
+.turbo/
+.vite/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Electron
+*.pem
+
+# Backup local
+*.bundle

@@ -1,0 +1,60 @@
+# Dependências
+node_modules/
+.pnp
+.pnp.js
+.pnpm-store/
+
+# Build / saída (Electron / Vite)
+dist/
+dist-ssr/
+out/
+build/release/
+*.tsbuildinfo
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Testes / cobertura
+coverage/
+*.lcov
+
+# Cache / ferramentas
+.cache/
+.eslintcache
+.stylelintcache
+.turbo/
+.vite/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.swp
+*.swo
+*.swn
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Electron
+*.pem
+
+# IDEs (mantém apenas configs compartilhadas úteis)
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
